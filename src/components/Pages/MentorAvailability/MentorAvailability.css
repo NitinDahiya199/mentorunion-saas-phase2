@@ -1,0 +1,182 @@
+.mentor-availability-page {
+  min-height: 100vh;
+  background: var(--primary-black);
+  padding: 40px 20px;
+}
+
+.mentor-availability-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.mentor-availability-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.mentor-availability-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.mentor-org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mentor-org-badge i {
+  color: var(--mentorunion-green);
+  font-size: 14px;
+}
+
+.mentor-availability-section {
+  margin-bottom: 40px;
+}
+
+.mentor-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 20px 0;
+}
+
+.mentor-active-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mentor-active-slot-card {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 150px;
+}
+
+.mentor-slot-time {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mentorunion-green);
+}
+
+.mentor-active-badge {
+  background: #10b981;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mentor-availability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.mentor-day-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.mentor-day-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+.mentor-time-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mentor-time-slot-btn {
+  background: var(--surface-dark);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-dark);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.mentor-time-slot-btn:hover {
+  background: var(--card-bg);
+  border-color: var(--mentorunion-green);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.mentor-time-slot-btn.selected {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--mentorunion-green);
+  border-color: var(--mentorunion-green);
+  font-weight: 600;
+}
+
+.mentor-save-availability-btn {
+  background: var(--mentorunion-blue);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  width: 100%;
+  max-width: 300px;
+  margin: 40px auto 0;
+  display: block;
+}
+
+.mentor-save-availability-btn:hover {
+  background: var(--mentorunion-blue-dark);
+  transform: translateY(-1px);
+}
+
+.mentor-save-availability-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .mentor-availability-page {
+    padding: 20px 16px;
+  }
+
+  .mentor-availability-title {
+    font-size: 24px;
+  }
+
+  .mentor-availability-grid {
+    grid-template-columns: 1fr;
+  }
+}

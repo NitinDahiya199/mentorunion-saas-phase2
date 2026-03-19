@@ -1,0 +1,179 @@
+.sessions-page {
+  padding: 40px;
+  background: var(--primary-black);
+  min-height: 100vh;
+}
+
+.sessions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.sessions-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.sessions-subtitle {
+  font-size: 16px;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+.sessions-book-btn {
+  background: var(--mentorunion-orange);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.sessions-book-btn:hover {
+  background: #ea580c;
+}
+
+.sessions-table-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.sessions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sessions-table thead {
+  background: var(--surface-dark);
+}
+
+.sessions-table th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.sessions-table td {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-dark);
+  color: var(--text-primary);
+}
+
+.sessions-table tbody tr:hover {
+  background: var(--surface-dark);
+}
+
+.session-id {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.session-agenda {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.session-party {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.session-uid {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  margin-left: 6px;
+  padding: 2px 6px;
+  background: var(--surface-dark);
+  border-radius: 4px;
+}
+
+.session-status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.session-status-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--mentorunion-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.session-status-blue {
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--mentorunion-blue);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.session-action-link {
+  background: var(--mentorunion-blue);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.session-action-link:hover {
+  background: var(--mentorunion-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.session-simulate-btn {
+  background: var(--mentorunion-blue);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.session-simulate-btn:hover {
+  background: var(--mentorunion-blue-dark);
+}
+
+@media (max-width: 768px) {
+  .sessions-page {
+    padding: 20px;
+  }
+
+  .sessions-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sessions-table-container {
+    overflow-x: auto;
+  }
+}

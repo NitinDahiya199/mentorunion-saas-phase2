@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorUnion | SaaS Mentoring Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <span class="logo-text">MentorUnion</span>
+            </div>
+            
+            <div class="role-switcher">
+                <button class="role-btn super-admin active" data-role="super-admin">
+                    <i class="fas fa-crown"></i> Super Admin
+                </button>
+                <button class="role-btn platform-admin" data-role="platform-admin">
+                    <i class="fas fa-server"></i> Platform Admin
+                </button>
+                <button class="role-btn org-admin" data-role="org-admin">
+                    <i class="fas fa-building"></i> Org Admin
+                </button>
+                <button class="role-btn mentor" data-role="mentor">
+                    <i class="fas fa-chalkboard-teacher"></i> Mentor
+                </button>
+                <button class="role-btn mentee" data-role="mentee">
+                    <i class="fas fa-user-graduate"></i> Mentee
+                </button>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">SA</div>
+                <div class="user-details">
+                    <div class="user-name" id="userName">Super Admin</div>
+                    <div class="user-role" id="userRole">System Owner</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <!-- Super Admin Navigation -->
+            <div class="nav-section" data-role="super-admin">
+                <div class="nav-title">System Configuration</div>
+                <a class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a class="nav-item" data-page="session-rules">
+                    <i class="fas fa-clock"></i> Session Rules
+                </a>
+                <a class="nav-item" data-page="billing-logic">
+                    <i class="fas fa-money-bill-wave"></i> Billing & Credit Logic
+                </a>
+                <a class="nav-item" data-page="platform-features">
+                    <i class="fas fa-sliders-h"></i> Platform Features
+                </a>
+            </div>
+
+            <!-- Platform Admin Navigation -->
+            <div class="nav-section" data-role="platform-admin" style="display: none;">
+                <div class="nav-title">Platform Management</div>
+                <a class="nav-item active" data-page="platform-dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Platform Dashboard
+                </a>
+                <a class="nav-item" data-page="organisations">
+                    <i class="fas fa-building"></i> Organisations
+                </a>
+                <a class="nav-item" data-page="call-records">
+                    <i class="fas fa-phone-alt"></i> Call Records
+                </a>
+                <a class="nav-item" data-page="platform-revenue">
+                    <i class="fas fa-chart-line"></i> Platform Revenue
+                </a>
+            </div>
+
+            <!-- Organisation Admin Navigation -->
+            <div class="nav-section" data-role="org-admin" style="display: none;">
+                <div class="nav-title">Organisation Management</div>
+                <a class="nav-item active" data-page="org-dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a class="nav-item" data-page="programs">
+                    <i class="fas fa-project-diagram"></i> Programs
+                </a>
+                <a class="nav-item" data-page="session-agendas">
+                    <i class="fas fa-list-alt"></i> Session Agendas
+                </a>
+                <a class="nav-item" data-page="pricing-credits">
+                    <i class="fas fa-credit-card"></i> Pricing & Credits
+                </a>
+                <a class="nav-item" data-page="mentor-management">
+                    <i class="fas fa-chalkboard-teacher"></i> Mentor Management
+                </a>
+                <a class="nav-item" data-page="mentee-management">
+                    <i class="fas fa-user-graduate"></i> Mentee Management
+                </a>
+                <a class="nav-item" data-page="session-booking">
+                    <i class="fas fa-calendar-plus"></i> Session Booking
+                </a>
+                <a class="nav-item" data-page="billing-payouts">
+                    <i class="fas fa-file-invoice-dollar"></i> Billing & Payouts
+                </a>
+                <a class="nav-item" data-page="support-tickets">
+                    <i class="fas fa-ticket-alt"></i> Support Tickets
+                </a>
+            </div>
+
+            <!-- Mentor Navigation -->
+            <div class="nav-section" data-role="mentor" style="display: none;">
+                <div class="nav-title">Mentor Dashboard</div>
+                <a class="nav-item active" data-page="mentor-dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a class="nav-item" data-page="mentor-availability">
+                    <i class="fas fa-calendar-alt"></i> Set Availability
+                </a>
+                <a class="nav-item" data-page="upcoming-sessions">
+                    <i class="fas fa-video"></i> Upcoming Sessions
+                </a>
+                <a class="nav-item" data-page="join-call">
+                    <i class="fas fa-phone-alt"></i> Join Call
+                </a>
+                <a class="nav-item" data-page="submit-feedback">
+                    <i class="fas fa-comment-alt"></i> Submit Feedback
+                </a>
+            </div>
+
+            <!-- Mentee Navigation -->
+            <div class="nav-section" data-role="mentee" style="display: none;">
+                <div class="nav-title">Mentee Dashboard</div>
+                <a class="nav-item active" data-page="mentee-dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a class="nav-item" data-page="mentee-upcoming">
+                    <i class="fas fa-video"></i> Upcoming Sessions
+                </a>
+                <a class="nav-item" data-page="mentee-join-call">
+                    <i class="fas fa-phone-alt"></i> Join Call
+                </a>
+                <a class="nav-item" data-page="mentee-submit-feedback">
+                    <i class="fas fa-comment-alt"></i> Submit Feedback
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <div class="mobile-role-switcher">
+                <select class="mobile-role-select" id="mobileRoleSelect">
+                    <option value="super-admin">Super Admin</option>
+                    <option value="platform-admin">Platform Admin</option>
+                    <option value="org-admin">Organisation Admin</option>
+                    <option value="mentor">Mentor</option>
+                    <option value="mentee">Mentee</option>
+                </select>
+            </div>
+
+            <!-- Dynamic content will be loaded here -->
+            <div id="pageContent">
+                <!-- Super Admin Dashboard -->
+                <div class="page-content" data-role="super-admin" data-page="dashboard">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>System Configuration <span class="role-indicator indicator-super-admin">Super Admin</span></h1>
+                            <p>Define global rules and automation for the entire platform</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Export Config
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>14</h3>
+                                <p>Active Rules</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary-teal) 0%, var(--secondary-teal-light) 100%);">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>24</h3>
+                                <p>Organisations</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-green) 0%, #0da271 100%);">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>98%</h3>
+                                <p>Automation Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-purple) 0%, #6d28d9 100%);">
+                                <i class="fas fa-money-check-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>$12.4K</h3>
+                                <p>Platform Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">System Rules Overview</h2>
+                            <button class="btn btn-primary" id="editSessionRules">
+                                <i class="fas fa-edit"></i> Edit Rules
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Rule Type</th>
+                                        <th>Value</th>
+                                        <th>Status</th>
+                                        <th>Last Modified</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Session Duration</td>
+                                        <td>60 minutes</td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>2 days ago</td>
+                                    </tr>
+                                    <tr>
+                                        <td>No-Show Grace Period</td>
+                                        <td>10 minutes</td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>1 week ago</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dropped Call Handling</td>
+                                        <td>Auto-reschedule if &lt;15min</td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>3 days ago</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Platform Fee</td>
+                                        <td>15%</td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>2 weeks ago</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Auto-Invoicing</td>
+                                        <td>Enabled</td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>5 days ago</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Platform Features</h2>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Enabled Modules</label>
+                            <div>
+                                <label style="display: block; margin-bottom: 10px;">
+                                    <input type="checkbox" checked> Automated Session Scheduling
+                                </label>
+                                <label style="display: block; margin-bottom: 10px;">
+                                    <input type="checkbox" checked> Real-time Video Calls
+                                </label>
+                                <label style="display: block; margin-bottom: 10px;">
+                                    <input type="checkbox" checked> Automated Billing & Invoicing
+                                </label>
+                                <label style="display: block; margin-bottom: 10px;">
+                                    <input type="checkbox" checked> Mentor Payouts
+                                </label>
+                                <label style="display: block; margin-bottom: 10px;">
+                                    <input type="checkbox"> Advanced Analytics (Beta)
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Organisation Admin Dashboard -->
+                <div class="page-content" data-role="org-admin" data-page="org-dashboard" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Organisation Dashboard <span class="role-indicator indicator-org-admin">Organisation Admin</span></h1>
+                            <p>TechMentor Inc. • Run your mentoring business end-to-end</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" id="startBookingFlow">
+                                <i class="fas fa-calendar-plus"></i> Book a Session
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>42</h3>
+                                <p>Sessions This Month</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary-teal) 0%, var(--secondary-teal-light) 100%);">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>8</h3>
+                                <p>Active Mentors</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-green) 0%, #0da271 100%);">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>56</h3>
+                                <p>Active Mentees</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-purple) 0%, #6d28d9 100%);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>$8,240</h3>
+                                <p>Revenue This Month</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Sessions</h2>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-eye"></i> View All
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Mentor</th>
+                                        <th>Mentee</th>
+                                        <th>Program</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Today, 10:00 AM</td>
+                                        <td>Dr. Sarah Johnson</td>
+                                        <td>Alex Thompson</td>
+                                        <td>Career Coaching</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                        <td>60 min</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Today, 2:30 PM</td>
+                                        <td>Michael Chen</td>
+                                        <td>Jamie Wilson</td>
+                                        <td>Technical Interview</td>
+                                        <td><span class="status-badge status-live">Live Now</span></td>
+                                        <td>45 min</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tomorrow, 11:00 AM</td>
+                                        <td>Robert Williams</td>
+                                        <td>Taylor Brown</td>
+                                        <td>Leadership Development</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                        <td>60 min</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tomorrow, 3:00 PM</td>
+                                        <td>Jessica Lee</td>
+                                        <td>Morgan Davis</td>
+                                        <td>Code Review</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                        <td>45 min</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Quick Actions</h2>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                            <button class="btn btn-secondary" data-page="programs">
+                                <i class="fas fa-project-diagram"></i> Manage Programs
+                            </button>
+                            <button class="btn btn-secondary" data-page="mentor-management">
+                                <i class="fas fa-chalkboard-teacher"></i> Add Mentor
+                            </button>
+                            <button class="btn btn-secondary" data-page="mentee-management">
+                                <i class="fas fa-user-graduate"></i> Add Mentee
+                            </button>
+                            <button class="btn btn-secondary" data-page="pricing-credits">
+                                <i class="fas fa-credit-card"></i> Configure Pricing
+                            </button>
+                            <button class="btn btn-secondary" data-page="billing-payouts">
+                                <i class="fas fa-file-invoice-dollar"></i> View Invoices
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session Booking Flow -->
+                <div class="page-content" data-role="org-admin" data-page="session-booking" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Book a Session <span class="role-indicator indicator-org-admin">Organisation Admin</span></h1>
+                            <p>Complete end-to-end session booking flow</p>
+                        </div>
+                    </div>
+
+                    <!-- Booking Steps -->
+                    <div class="flow-steps">
+                        <div class="step completed" id="step1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Select Program</div>
+                        </div>
+                        <div class="step active" id="step2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Select Mentor</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Select Mentee</div>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Select Time</div>
+                        </div>
+                        <div class="step" id="step5">
+                            <div class="step-number">5</div>
+                            <div class="step-label">Confirm Booking</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Mentor -->
+                    <div class="card" id="bookingStep2">
+                        <div class="card-header">
+                            <h2 class="card-title">Select a Mentor</h2>
+                            <div>
+                                <span class="badge badge-blue">Program: Career Coaching</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p>Select a mentor from the Career Coaching program. Mentors can be assigned to a maximum of 2 programs.</p>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Mentor</th>
+                                        <th>Specialization</th>
+                                        <th>Programs Assigned</th>
+                                        <th>Rating</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <strong>Dr. Sarah Johnson</strong><br>
+                                            <small>10+ years in leadership coaching</small>
+                                        </td>
+                                        <td>Career Development, Leadership</td>
+                                        <td><span class="badge badge-teal">Career Coaching</span> <span class="badge" style="background: #e5e7eb; color: #4b5563;">1/2</span></td>
+                                        <td>★★★★★ (4.9)</td>
+                                        <td>
+                                            <button class="btn btn-primary select-mentor" data-mentor="Dr. Sarah Johnson">
+                                                Select
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Michael Chen</strong><br>
+                                            <small>Tech industry veteran</small>
+                                        </td>
+                                        <td>Technical Interviews, Coding</td>
+                                        <td><span class="badge badge-teal">Technical Interview</span> <span class="badge badge-teal">Career Coaching</span> <span class="badge" style="background: #e5e7eb; color: #4b5563;">2/2</span></td>
+                                        <td>★★★★☆ (4.7)</td>
+                                        <td>
+                                            <button class="btn btn-primary select-mentor" data-mentor="Michael Chen">
+                                                Select
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Robert Williams</strong><br>
+                                            <small>Executive coach</small>
+                                        </td>
+                                        <td>Executive Leadership, Strategy</td>
+                                        <td><span class="badge badge-teal">Leadership Development</span> <span class="badge" style="background: #e5e7eb; color: #4b5563;">1/2</span></td>
+                                        <td>★★★★★ (4.8)</td>
+                                        <td>
+                                            <button class="btn btn-primary select-mentor" data-mentor="Robert Williams">
+                                                Select
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                            <button class="btn btn-secondary" id="prevStep1">
+                                <i class="fas fa-arrow-left"></i> Back to Programs
+                            </button>
+                            <button class="btn btn-secondary" disabled>
+                                Next: Select Mentee <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Select Mentee -->
+                    <div class="card" id="bookingStep3" style="display: none;">
+                        <div class="card-header">
+                            <h2 class="card-title">Select a Mentee</h2>
+                            <div>
+                                <span class="badge badge-blue">Program: Career Coaching</span>
+                                <span class="badge badge-teal" style="margin-left: 8px;">Mentor: Dr. Sarah Johnson</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <p>Select a mentee for the session. Mentees can be assigned to only 1 program at a time.</p>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Mentee</th>
+                                        <th>Current Program</th>
+                                        <th>Status</th>
+                                        <th>Sessions Completed</th>
+                                        <th>Credit Balance</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <strong>Alex Thompson</strong><br>
+                                            <small>Software Engineer, 5 YOE</small>
+                                        </td>
+                                        <td><span class="badge badge-teal">Career Coaching</span></td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>8</td>
+                                        <td>$420</td>
+                                        <td>
+                                            <button class="btn btn-primary select-mentee" data-mentee="Alex Thompson">
+                                                Select
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Jamie Wilson</strong><br>
+                                            <small>Product Manager, 3 YOE</small>
+                                        </td>
+                                        <td><span class="badge badge-teal">Career Coaching</span></td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>5</td>
+                                        <td>$250</td>
+                                        <td>
+                                            <button class="btn btn-primary select-mentee" data-mentee="Jamie Wilson">
+                                                Select
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Taylor Brown</strong><br>
+                                            <small>Marketing Lead, 7 YOE</small>
+                                        </td>
+                                        <td><span class="badge badge-teal">Leadership Development</span></td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>12</td>
+                                        <td>$180</td>
+                                        <td>
+                                            <button class="btn btn-secondary" disabled>
+                                                In Different Program
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                            <button class="btn btn-secondary" id="prevStep2">
+                                <i class="fas fa-arrow-left"></i> Back to Mentors
+                            </button>
+                            <button class="btn btn-secondary" disabled>
+                                Next: Select Time <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Confirm Booking -->
+                    <div class="card" id="bookingStep5" style="display: none;">
+                        <div class="card-header">
+                            <h2 class="card-title">Confirm Session Booking</h2>
+                            <div>
+                                <span class="badge badge-blue">Final Step</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="margin-bottom: 15px;">Session Details</h3>
+                            <div style="background-color: var(--bg-gray); padding: 20px; border-radius: var(--border-radius-sm);">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <div>
+                                        <strong>Program:</strong> Career Coaching
+                                    </div>
+                                    <div>
+                                        <strong>Session Duration:</strong> 60 minutes
+                                    </div>
+                                    <div>
+                                        <strong>Mentor:</strong> Dr. Sarah Johnson
+                                    </div>
+                                    <div>
+                                        <strong>Mentee:</strong> Alex Thompson
+                                    </div>
+                                    <div>
+                                        <strong>Date & Time:</strong> Tomorrow, 10:00 AM
+                                    </div>
+                                    <div>
+                                        <strong>Session Cost:</strong> $150
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="margin-bottom: 15px;">Credit Balance & Payment</h3>
+                            <div style="background-color: var(--bg-gray); padding: 20px; border-radius: var(--border-radius-sm);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Current Credit Balance (Alex Thompson):</span>
+                                    <span><strong>$420</strong></span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span>Session Cost:</span>
+                                    <span><strong>$150</strong></span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border-medium);">
+                                    <span>Remaining Balance After Booking:</span>
+                                    <span><strong>$270</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h3 style="margin-bottom: 15px;">Automated Billing & Payout</h3>
+                            <p>After session completion, the system will automatically:</p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Generate an invoice for the mentee</li>
+                                <li>Update payment status</li>
+                                <li>Calculate mentor payout ($127.50 after 15% platform fee)</li>
+                                <li>Deduct platform fee ($22.50)</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                            <button class="btn btn-secondary" id="prevStep4">
+                                <i class="fas fa-arrow-left"></i> Back to Time Selection
+                            </button>
+                            <button class="btn btn-success" id="confirmBooking">
+                                <i class="fas fa-calendar-check"></i> Confirm Session Booking
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Booking Confirmation -->
+                    <div class="card" id="bookingConfirmation" style="display: none; text-align: center;">
+                        <div class="empty-state">
+                            <i class="fas fa-check-circle" style="color: var(--accent-green); font-size: 80px;"></i>
+                            <h3>Session Booked Successfully!</h3>
+                            <p style="max-width: 600px; margin: 0 auto 30px;">
+                                The session between <strong>Dr. Sarah Johnson</strong> and <strong>Alex Thompson</strong> 
+                                has been scheduled for <strong>Tomorrow, 10:00 AM</strong>.
+                            </p>
+                            <p style="margin-bottom: 30px;">
+                                <span class="status-badge status-scheduled" style="font-size: 16px; padding: 10px 20px;">SESSION STATUS: SCHEDULED</span>
+                            </p>
+                            <div style="display: flex; justify-content: center; gap: 15px;">
+                                <button class="btn btn-primary" id="viewSessionDetails">
+                                    <i class="fas fa-eye"></i> View Session Details
+                                </button>
+                                <button class="btn btn-secondary" id="bookAnotherSession">
+                                    <i class="fas fa-calendar-plus"></i> Book Another Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call Simulation -->
+                <div class="page-content" data-role="mentor" data-page="join-call" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Join Call <span class="role-indicator indicator-mentor">Mentor</span></h1>
+                            <p>Session with Alex Thompson • Career Coaching</p>
+                        </div>
+                        <div>
+                            <span class="status-badge status-live">LIVE NOW</span>
+                        </div>
+                    </div>
+
+                    <div class="call-container">
+                        <div class="call-header">
+                            <h2>Career Coaching Session</h2>
+                            <p>Scheduled for Today, 10:00 AM • Session ID: MU-2023-11-14-001</p>
+                        </div>
+                        
+                        <div class="call-participants">
+                            <div class="participant mentor">
+                                <div class="participant-avatar">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <h3>Dr. Sarah Johnson</h3>
+                                <p>Mentor (You)</p>
+                            </div>
+                            
+                            <div class="participant mentee">
+                                <div class="participant-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h3>Alex Thompson</h3>
+                                <p>Mentee</p>
+                            </div>
+                        </div>
+                        
+                        <div class="call-timer" id="callTimer">00:12:45</div>
+                        
+                        <div style="max-width: 600px; margin: 0 auto; background-color: var(--bg-gray); padding: 20px; border-radius: var(--border-radius-sm); margin-bottom: 30px;">
+                            <h3 style="margin-bottom: 15px;">Session Agenda</h3>
+                            <ul style="margin-left: 20px;">
+                                <li>Career progression discussion (20 min)</li>
+                                <li>Skill gap analysis (15 min)</li>
+                                <li>Action plan development (20 min)</li>
+                                <li>Q&A (5 min)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="call-controls">
+                            <button class="call-btn" style="background: var(--bg-white); color: var(--text-dark);">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="call-btn" style="background: var(--bg-white); color: var(--text-dark);">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="call-btn end-call" id="endCallBtn">
+                                <i class="fas fa-phone-slash"></i>
+                            </button>
+                            <button class="call-btn" style="background: var(--secondary-teal); color: white;">
+                                <i class="fas fa-share-square"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post-Session Automation Results -->
+                <div class="page-content" data-role="org-admin" data-page="billing-payouts" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Billing & Payouts <span class="role-indicator indicator-org-admin">Organisation Admin</span></h1>
+                            <p>Automated billing, invoicing, and payout results</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Export Reports
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Automated Invoices</h2>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Invoice ID</th>
+                                        <th>Session</th>
+                                        <th>Mentee</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Generated</th>
+                                        <th>Paid</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>INV-2023-11-14-001</td>
+                                        <td>Career Coaching (Today, 10:00 AM)</td>
+                                        <td>Alex Thompson</td>
+                                        <td>$150.00</td>
+                                        <td><span class="status-badge status-completed">Paid</span></td>
+                                        <td>Today, 11:05 AM</td>
+                                        <td>Today, 11:05 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INV-2023-11-13-003</td>
+                                        <td>Technical Interview (Yesterday, 2:30 PM)</td>
+                                        <td>Jamie Wilson</td>
+                                        <td>$120.00</td>
+                                        <td><span class="status-badge status-completed">Paid</span></td>
+                                        <td>Yesterday, 3:35 PM</td>
+                                        <td>Yesterday, 3:35 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INV-2023-11-12-002</td>
+                                        <td>Leadership Development (Nov 12, 11:00 AM)</td>
+                                        <td>Taylor Brown</td>
+                                        <td>$180.00</td>
+                                        <td><span class="status-badge status-completed">Paid</span></td>
+                                        <td>Nov 12, 12:05 PM</td>
+                                        <td>Nov 12, 12:05 PM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Automated Payouts</h2>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Payout ID</th>
+                                        <th>Mentor</th>
+                                        <th>Session</th>
+                                        <th>Session Fee</th>
+                                        <th>Platform Fee (15%)</th>
+                                        <th>Mentor Payout</th>
+                                        <th>Status</th>
+                                        <th>Processed</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>PO-2023-11-14-001</td>
+                                        <td>Dr. Sarah Johnson</td>
+                                        <td>Career Coaching (Today, 10:00 AM)</td>
+                                        <td>$150.00</td>
+                                        <td>$22.50</td>
+                                        <td>$127.50</td>
+                                        <td><span class="status-badge status-completed">Paid</span></td>
+                                        <td>Today, 11:10 AM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PO-2023-11-13-003</td>
+                                        <td>Michael Chen</td>
+                                        <td>Technical Interview (Yesterday, 2:30 PM)</td>
+                                        <td>$120.00</td>
+                                        <td>$18.00</td>
+                                        <td>$102.00</td>
+                                        <td><span class="status-badge status-completed">Paid</span></td>
+                                        <td>Yesterday, 3:40 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PO-2023-11-12-002</td>
+                                        <td>Robert Williams</td>
+                                        <td>Leadership Development (Nov 12, 11:00 AM)</td>
+                                        <td>$180.00</td>
+                                        <td>$27.00</td>
+                                        <td>$153.00</td>
+                                        <td><span class="status-badge status-completed">Paid</span></td>
+                                        <td>Nov 12, 12:10 PM</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="padding: 20px; background-color: var(--bg-gray); border-radius: 0 0 var(--border-radius) var(--border-radius); margin-top: -1px;">
+                            <p><strong>Note:</strong> All billing and payouts are fully automated. Invoices are generated immediately after session completion, and mentor payouts are processed within 5 minutes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Admin Dashboard -->
+                <div class="page-content" data-role="platform-admin" data-page="platform-dashboard" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Platform Dashboard <span class="role-indicator indicator-platform-admin">Platform Admin</span></h1>
+                            <p>Monitor platform health and manage organisations</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" id="createOrganisation">
+                                <i class="fas fa-plus"></i> Create Organisation
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>24</h3>
+                                <p>Active Organisations</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary-teal) 0%, var(--secondary-teal-light) 100%);">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,248</h3>
+                                <p>Sessions This Month</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-green) 0%, #0da271 100%);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>98.2%</h3>
+                                <p>Platform Uptime</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-purple) 0%, #6d28d9 100%);">
+                                <i class="fas fa-money-check-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>$42.8K</h3>
+                                <p>Platform Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Organisations</h2>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Organisation</th>
+                                        <th>Admin</th>
+                                        <th>Modules</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TechMentor Inc.</td>
+                                        <td>Sarah Johnson</td>
+                                        <td><span class="badge badge-green">Full Suite</span></td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>2023-10-15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CareerGrowth Academy</td>
+                                        <td>Michael Chen</td>
+                                        <td><span class="badge badge-teal">Basic + Calls</span></td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>2023-09-22</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Leadership Institute</td>
+                                        <td>Robert Williams</td>
+                                        <td><span class="badge badge-green">Full Suite</span></td>
+                                        <td><span class="status-badge status-completed">Active</span></td>
+                                        <td>2023-08-30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CodeMentor Pro</td>
+                                        <td>Jessica Lee</td>
+                                        <td><span class="badge badge-teal">Basic</span></td>
+                                        <td><span class="status-badge status-scheduled">Pending</span></td>
+                                        <td>2023-11-05</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Platform Health Metrics</h2>
+                        </div>
+                        <div style="padding: 10px 0;">
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Video Call Success Rate</span>
+                                    <span>99.1%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 99.1%"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Payment Processing Success</span>
+                                    <span>99.8%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 99.8%"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>API Response Time</span>
+                                    <span>142ms</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for creating organisation -->
+    <div class="modal" id="createOrgModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Organisation</h2>
+                <button class="close-modal" id="closeOrgModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createOrgForm">
+                    <div class="form-group">
+                        <label class="form-label">Organisation Name</label>
+                        <input type="text" class="form-control" placeholder="e.g., TechMentor Inc." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Admin Email</label>
+                        <input type="email" class="form-control" placeholder="admin@organisation.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Modules to Enable</label>
+                        <div>
+                            <label style="display: block; margin-bottom: 10px;">
+                                <input type="checkbox" checked> Session Management
+                            </label>
+                            <label style="display: block; margin-bottom: 10px;">
+                                <input type="checkbox" checked> Billing & Invoicing
+                            </label>
+                            <label style="display: block; margin-bottom: 10px;">
+                                <input type="checkbox" checked> Mentor Payouts
+                            </label>
+                            <label style="display: block; margin-bottom: 10px;">
+                                <input type="checkbox"> Advanced Analytics
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelOrgModal">Cancel</button>
+                <button class="btn btn-success" id="submitOrgModal">Create Organisation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for session outcome selection -->
+    <div class="modal" id="sessionOutcomeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Session Completed</h2>
+                <button class="close-modal" id="closeOutcomeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Select the outcome of the session with Alex Thompson:</p>
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                    <button class="btn btn-success" id="outcomeCompleted">
+                        <i class="fas fa-check-circle"></i> Completed Successfully
+                    </button>
+                    <button class="btn btn-teal" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white;" id="outcomeNoShow">
+                        <i class="fas fa-user-times"></i> Mentee No-Show
+                    </button>
+                    <button class="btn btn-secondary" id="outcomeDropped">
+                        <i class="fas fa-phone-slash"></i> Call Dropped/Technical Issues
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

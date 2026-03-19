@@ -1,0 +1,153 @@
+.mentor-dashboard {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--primary-black);
+  min-height: 100vh;
+}
+
+.mentor-page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.mentor-page-header > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mentor-page-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.mentor-org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mentor-org-badge i {
+  color: var(--mentorunion-green);
+  font-size: 14px;
+}
+
+.mentor-sessions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.mentor-session-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mentor-session-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--mentorunion-green);
+}
+
+.mentor-session-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.mentor-session-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.mentor-session-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mentor-status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mentor-status-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--mentorunion-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.mentor-status-blue {
+  background: rgba(37, 99, 235, 0.15);
+  color: var(--mentorunion-blue);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.mentor-join-call-btn {
+  background: var(--mentorunion-blue);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mentor-join-call-btn:hover {
+  background: var(--mentorunion-blue-dark);
+}
+
+.mentor-session-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mentor-session-mentee,
+.mentor-session-date {
+  color: var(--text-tertiary);
+  font-size: 14px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .mentor-dashboard {
+    padding: 20px;
+  }
+
+  .mentor-session-card-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mentor-session-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

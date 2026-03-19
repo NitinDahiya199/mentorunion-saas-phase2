@@ -1,0 +1,216 @@
+.mentee-call-room {
+  display: flex;
+  min-height: calc(100vh - 60px);
+  background: var(--primary-black);
+  padding: 0;
+  margin: -32px;
+  width: calc(100% + 64px);
+}
+
+.mentee-call-room-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  background: var(--primary-black);
+}
+
+.mentee-call-room-content {
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.mentee-call-icon {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 2px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mentee-call-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(124, 58, 237, 0.2);
+}
+
+.mentee-call-icon svg,
+.mentee-call-icon i {
+  font-size: 64px;
+  color: var(--mentorunion-purple);
+}
+
+.mentee-call-ready {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 20px 0;
+  letter-spacing: -0.5px;
+}
+
+.mentee-call-instruction {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin: 0 0 48px 0;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mentee-join-call-button {
+  background: var(--mentorunion-green);
+  color: white;
+  border: none;
+  padding: 18px 48px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.mentee-join-call-button:hover:not(:disabled) {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(16, 185, 129, 0.4);
+}
+
+.mentee-join-call-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.mentee-join-call-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mentee-join-call-button svg,
+.mentee-join-call-button i {
+  font-size: 20px;
+}
+
+.mentee-call-sidebar {
+  width: 360px;
+  background: var(--secondary-black);
+  padding: 32px 24px;
+  border-left: 1px solid var(--border-dark);
+  overflow-y: auto;
+}
+
+.mentee-sidebar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 28px 0;
+  letter-spacing: -0.3px;
+}
+
+.mentee-sidebar-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mentee-sidebar-session-item {
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.mentee-sidebar-session-item:hover {
+  border-color: var(--mentorunion-purple);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1);
+  transform: translateY(-2px);
+}
+
+.mentee-sidebar-session-item:last-child {
+  margin-bottom: 0;
+}
+
+.mentee-sidebar-session-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.mentee-sidebar-session-mentor {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 8px 0;
+}
+
+.mentee-sidebar-session-date {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+@media (max-width: 968px) {
+  .mentee-call-room {
+    flex-direction: column;
+  }
+
+  .mentee-call-sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-dark);
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mentee-call-room-main {
+    padding: 40px 20px;
+  }
+
+  .mentee-call-icon {
+    width: 140px;
+    height: 140px;
+  }
+
+  .mentee-call-icon svg,
+  .mentee-call-icon i {
+    font-size: 56px;
+  }
+
+  .mentee-call-ready {
+    font-size: 26px;
+  }
+
+  .mentee-call-instruction {
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .mentee-join-call-button {
+    padding: 16px 40px;
+    font-size: 16px;
+  }
+
+  .mentee-sidebar-title {
+    font-size: 18px;
+  }
+
+  .mentee-sidebar-session-item {
+    padding: 16px;
+  }
+}
